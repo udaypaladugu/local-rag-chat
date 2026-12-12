@@ -1,0 +1,23 @@
+[
+  {"question": "How much water can the Tidewater kettle hold?", "source": "kettle_manual.md", "evidence": "holds 1.7 litres", "expected": [["1.7"]]},
+  {"question": "Which temperature setting on the kettle is meant for green tea?", "source": "kettle_manual.md", "evidence": "70 degree setting is intended for green tea", "expected": [["70"]]},
+  {"question": "How often should I descale the kettle?", "source": "kettle_manual.md", "evidence": "Descale the kettle every two months", "expected": [["two months", "2 months"]]},
+  {"question": "How many brightness levels does the Orbit desk lamp have?", "source": "lamp_manual.md", "evidence": "There are five brightness levels", "expected": [["five", "5"]]},
+  {"question": "How long does the lamp's focus timer run before it blinks?", "source": "lamp_manual.md", "evidence": "stays on for 45 minutes", "expected": [["45", "forty-five", "forty five"]]},
+  {"question": "What battery does the Zephyr fan remote need?", "source": "fan_manual.md", "evidence": "single CR2032 coin cell", "expected": [["CR2032"]]},
+  {"question": "How many speeds does the tower fan have?", "source": "fan_manual.md", "evidence": "The Zephyr has eight speeds", "expected": [["eight", "8"]]},
+  {"question": "What is the part number of the replacement filter cartridge for the air purifier?", "source": "purifier_manual.md", "evidence": "part number BL-CW9", "expected": [["BL-CW9"]]},
+  {"question": "How large a room is the Clearwell air purifier suitable for?", "source": "purifier_manual.md", "evidence": "up to 35 square metres", "expected": [["35"]]},
+  {"question": "How long is the warranty on a desk lamp if I do not register it?", "source": "warranty.md", "evidence": "Desk lamps are covered for three years", "expected": [["three years", "3 years", "3-year", "three-year"]]},
+  {"question": "What do I get for registering my product online, and by when must I do it?", "source": "warranty.md", "evidence": "register your product online within 30 days", "expected": [["one extra year", "extra year", "additional year", "1 extra year", "one year"], ["30 days", "30-day", "thirty days"]]},
+  {"question": "How many days do I have to return something if I simply change my mind?", "source": "returns.md", "evidence": "within 45 days of delivery for any reason", "expected": [["45"]]},
+  {"question": "My order arrived damaged. How soon do I need to report it?", "source": "returns.md", "evidence": "tell us within 7 days of delivery", "expected": [["7 days", "seven days"]]},
+  {"question": "What order value qualifies for free standard delivery?", "source": "shipping.md", "evidence": "free on orders over 50 pounds", "expected": [["50", "fifty"]]},
+  {"question": "When is phone support open on Saturdays?", "source": "support.md", "evidence": "on Saturday from 9 am to 1 pm", "expected": [["9"], ["1 pm", "1pm", "1:00", "13:00"]]},
+  {"question": "What is the inspection fee for a repair after the warranty has ended?", "source": "support.md", "evidence": "There is a 15 pound inspection fee", "expected": [["15", "fifteen"]]},
+  {"question": "Does Brightleaf deliver to France?", "source": "shipping.md", "evidence": "United Kingdom and Ireland only", "expected": [["no", "not", "only"]]},
+  {"question": "How much does the Tidewater kettle cost to buy?", "answerable": false},
+  {"question": "What colours is the Orbit desk lamp available in?", "answerable": false},
+  {"question": "Can the Zephyr fan be controlled from a smartphone app?", "answerable": false},
+  {"question": "Who is the chief executive of Brightleaf Home?", "answerable": false}
+]

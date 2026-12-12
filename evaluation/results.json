@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "chunks": 16,
+    "questions": 21,
+    "evidence in top 4": "16/17",
+    "evidence ranked first": "15/17",
+    "correct answers": "15/17",
+    "answers citing the right document": "6/17",
+    "unanswerable questions refused": "4/4",
+    "answers with an invented citation": "1/21"
+  },
+  "results": [
+    {
+      "question": "How much water can the Tidewater kettle hold?",
+      "answerable": true,
+      "answer": "The Tidewater kettle can hold 1.7 litres when filled to the upper line.",
+      "retrieved": [
+        "kettle_manual.md #1",
+        "kettle_manual.md #2",
+        "purifier_manual.md #1",
+        "warranty.md #1"
+      ],
+      "top_score": 0.771,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "Which temperature setting on the kettle is meant for green tea?",
+      "answerable": true,
+      "answer": "The 70 degree setting is intended for green tea. [kettle_manual.md #1]",
+      "retrieved": [
+        "kettle_manual.md #1",
+        "kettle_manual.md #2",
+        "warranty.md #2",
+        "lamp_manual.md #2"
+      ],
+      "top_score": 0.731,
+      "rank": 1,
+      "correct": true,
+      "cited": true,
+      "invented_citations": []
+    },
+    {
+      "question": "How often should I descale the kettle?",
+      "answerable": true,
+      "answer": "According to the context, you should descale the kettle every two months, or sooner if you see white flakes. [kettle_manual.md #4]",
+      "retrieved": [
+        "kettle_manual.md #2",
+        "kettle_manual.md #1",
+        "warranty.md #1",
+        "warranty.md #2"
+      ],
+      "top_score": 0.776,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": [
+        "kettle_manual.md #4"
+      ]
+    },
+    {
+      "question": "How many brightness levels does the Orbit desk lamp have?",
+      "answerable": true,
+      "answer": "The Orbit desk lamp has five brightness levels.",
+      "retrieved": [
+        "lamp_manual.md #1",
+        "lamp_manual.md #2",
+        "fan_manual.md #1",
+        "purifier_manual.md #2"
+      ],
+      "top_score": 0.772,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "How long does the lamp's focus timer run before it blinks?",
+      "answerable": true,
+      "answer": "The lamp's focus timer runs for 45 minutes before it blinks twice to remind you to take a break.",
+      "retrieved": [
+        "lamp_manual.md #2",
+        "lamp_manual.md #1",
+        "purifier_manual.md #2",
+        "fan_manual.md #2"
+      ],
+      "top_score": 0.737,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "What battery does the Zephyr fan remote need?",
+      "answerable": true,
+      "answer": "The Zephyr fan remote uses a single CR2032 coin cell.",
+      "retrieved": [
+        "fan_manual.md #1",
+        "fan_manual.md #2",
+        "purifier_manual.md #2",
+        "lamp_manual.md #2"
+      ],
+      "top_score": 0.718,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "How many speeds does the tower fan have?",
+      "answerable": true,
+      "answer": "The tower fan has eight speeds. [fan_manual.md #1]",
+      "retrieved": [
+        "fan_manual.md #1",
+        "purifier_manual.md #2",
+        "fan_manual.md #2",
+        "purifier_manual.md #1"
+      ],
+      "top_score": 0.721,
+      "rank": 1,
+      "correct": true,
+      "cited": true,
+      "invented_citations": []
+    },
+    {
+      "question": "What is the part number of the replacement filter cartridge for the air purifier?",
+      "answerable": true,
+      "answer": "The part number of the replacement filter cartridge for the air purifier is BL-CW9.",
+      "retrieved": [
+        "purifier_manual.md #1",
+        "purifier_manual.md #2",
+        "warranty.md #1",
+        "support.md #1"
+      ],
+      "top_score": 0.671,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "How large a room is the Clearwell air purifier suitable for?",
+      "answerable": true,
+      "answer": "The Clearwell air purifier is suitable for spaces of up to 35 square metres.",
+      "retrieved": [
+        "purifier_manual.md #1",
+        "purifier_manual.md #2",
+        "fan_manual.md #1",
+        "fan_manual.md #2"
+      ],
+      "top_score": 0.766,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "How long is the warranty on a desk lamp if I do not register it?",
+      "answerable": true,
+      "answer": "According to [warranty.md #1], the warranty on a desk lamp is 3 years.",
+      "retrieved": [
+        "warranty.md #1",
+        "lamp_manual.md #1",
+        "lamp_manual.md #2",
+        "warranty.md #2"
+      ],
+      "top_score": 0.677,
+      "rank": 1,
+      "correct": true,
+      "cited": true,
+      "invented_citations": []
+    },
+    {
+      "question": "What do I get for registering my product online, and by when must I do it?",
+      "answerable": true,
+      "answer": "I don't know.",
+      "retrieved": [
+        "warranty.md #2",
+        "returns.md #2",
+        "support.md #1",
+        "support.md #2"
+      ],
+      "top_score": 0.606,
+      "rank": null,
+      "correct": false,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "How many days do I have to return something if I simply change my mind?",
+      "answerable": true,
+      "answer": "You have 45 days to return an item if you change your mind.",
+      "retrieved": [
+        "returns.md #1",
+        "returns.md #2",
+        "shipping.md #2",
+        "warranty.md #2"
+      ],
+      "top_score": 0.719,
+      "rank": 1,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "My order arrived damaged. How soon do I need to report it?",
+      "answerable": true,
+      "answer": "You need to report it within 7 days of delivery. [returns.md #2]",
+      "retrieved": [
+        "returns.md #1",
+        "shipping.md #2",
+        "warranty.md #2",
+        "returns.md #2"
+      ],
+      "top_score": 0.662,
+      "rank": 1,
+      "correct": true,
+      "cited": true,
+      "invented_citations": []
+    },
+    {
+      "question": "What order value qualifies for free standard delivery?",
+      "answerable": true,
+      "answer": "50 pounds [shipping.md #1]",
+      "retrieved": [
+        "shipping.md #1",
+        "returns.md #2",
+        "shipping.md #2",
+        "returns.md #1"
+      ],
+      "top_score": 0.628,
+      "rank": 1,
+      "correct": true,
+      "cited": true,
+      "invented_citations": []
+    },
+    {
+      "question": "When is phone support open on Saturdays?",
+      "answerable": true,
+      "answer": "Phone support is open on Saturdays from 9 am to 1 pm. [support.md #1]",
+      "retrieved": [
+        "support.md #1",
+        "shipping.md #1",
+        "support.md #2",
+        "lamp_manual.md #2"
+      ],
+      "top_score": 0.603,
+      "rank": 1,
+      "correct": true,
+      "cited": true,
+      "invented_citations": []
+    },
+    {
+      "question": "What is the inspection fee for a repair after the warranty has ended?",
+      "answerable": true,
+      "answer": "The inspection fee for a repair after the warranty has ended is \u00a315.",
+      "retrieved": [
+        "warranty.md #1",
+        "warranty.md #2",
+        "support.md #2",
+        "support.md #1"
+      ],
+      "top_score": 0.591,
+      "rank": 3,
+      "correct": true,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "Does Brightleaf deliver to France?",
+      "answerable": true,
+      "answer": "I don't know.",
+      "retrieved": [
+        "shipping.md #1",
+        "support.md #1",
+        "returns.md #1",
+        "warranty.md #2"
+      ],
+      "top_score": 0.735,
+      "rank": 1,
+      "correct": false,
+      "cited": false,
+      "invented_citations": []
+    },
+    {
+      "question": "How much does the Tidewater kettle cost to buy?",
+      "answerable": false,
+      "answer": "I don't know. The context doesn't mention the price of the Tidewater kettle.",
+      "retrieved": [
+        "kettle_manual.md #1",
+        "kettle_manual.md #2",
+        "warranty.md #1",
+        "warranty.md #2"
+      ],
+      "top_score": 0.735,
+      "rank": null,
+      "correct": true,
+      "cited": null,
+      "invented_citations": []
+    },
+    {
+      "question": "What colours is the Orbit desk lamp available in?",
+      "answerable": false,
+      "answer": "I don't know. The context only mentions the colour temperatures of the lamp (warm, neutral, and cool), but not the specific colours it is available in.",
+      "retrieved": [
+        "lamp_manual.md #1",
+        "lamp_manual.md #2",
+        "fan_manual.md #1",
+        "purifier_manual.md #1"
+      ],
+      "top_score": 0.747,
+      "rank": null,
+      "correct": true,
+      "cited": null,
+      "invented_citations": []
+    },
+    {
+      "question": "Can the Zephyr fan be controlled from a smartphone app?",
+      "answerable": false,
+      "answer": "I don't know.",
+      "retrieved": [
+        "fan_manual.md #1",
+        "fan_manual.md #2",
+        "purifier_manual.md #2",
+        "lamp_manual.md #1"
+      ],
+      "top_score": 0.751,
+      "rank": null,
+      "correct": true,
+      "cited": null,
+      "invented_citations": []
+    },
+    {
+      "question": "Who is the chief executive of Brightleaf Home?",
+      "answerable": false,
+      "answer": "I don't know.",
+      "retrieved": [
+        "support.md #1",
+        "warranty.md #1",
+        "purifier_manual.md #1",
+        "shipping.md #1"
+      ],
+      "top_score": 0.626,
+      "rank": null,
+      "correct": true,
+      "cited": null,
+      "invented_citations": []
+    }
+  ]
+}
