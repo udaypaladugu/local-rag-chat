@@ -1,0 +1,9 @@
+# Private documents and the generated index
+docs/*
+!docs/.gitkeep
+index.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
