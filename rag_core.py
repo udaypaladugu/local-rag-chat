@@ -91,6 +91,16 @@ def embed(texts):
     return np.array(result["embeddings"], dtype=float)
 
 
+def embed_items(items, embed_fn=embed):
+    """Embed the text of each item, in batches, and return a list of vectors."""
+    logger.info("Embedding %d chunks (first run only)...", len(items))
+    vectors = []
+    for i in range(0, len(items), BATCH):
+        batch = [item["text"] for item in items[i:i + BATCH]]
+        vectors.extend(embed_fn(batch).tolist())
+    return vectors
+
+
 def build_index(docs_dir=DOCS_DIR, index_file=INDEX_FILE, embed_fn=embed):
     """Embed all documents, save the index and return (items, vectors)."""
     items = load_chunks(docs_dir)
@@ -98,11 +108,7 @@ def build_index(docs_dir=DOCS_DIR, index_file=INDEX_FILE, embed_fn=embed):
         raise NoContentError(
             f'No readable .txt, .md or .pdf content found in "{docs_dir}". Add some and run again.'
         )
-    logger.info("Embedding %d chunks (first run only)...", len(items))
-    vectors = []
-    for i in range(0, len(items), BATCH):
-        batch = [item["text"] for item in items[i:i + BATCH]]
-        vectors.extend(embed_fn(batch).tolist())
+    vectors = embed_items(items, embed_fn)
     # Write to a temporary file first, so a failed write never leaves a broken index.
     temp_file = index_file + ".tmp"
     with open(temp_file, "w", encoding="utf-8") as f:

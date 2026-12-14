@@ -95,7 +95,7 @@ Invoke-RestMethod -Method Post http://127.0.0.1:8000/ask -Headers $headers `
 | 409 | No index yet, the index file is damaged, or a re-index is already running |
 | 422 | Invalid request, or no readable documents to index |
 | 502 | Ollama returned an error, for example a model that has not been pulled |
-| 503 | Ollama is not running |
+| 503 | Ollama is not running, or the database cannot be reached |
 
 `RAG_DOCS_DIR` and `RAG_INDEX_FILE` change where the API reads documents and stores the index. The server keeps the index in memory, so after re-indexing from the command line, call `POST /reindex` or restart it.
 
@@ -129,12 +129,31 @@ What the results show:
 
 The corpus is small and the questions are straightforward, so treat these numbers as a baseline for comparing changes, not as a measure of accuracy on your own documents. Answers are scored by looking for expected words and refusal phrases, which can misjudge unusual wording.
 
+## PostgreSQL with pgvector (optional)
+
+By default the index is kept in `index.json`. To keep it in PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension instead, install the extra dependency and set `RAG_DATABASE_URL`. The command line and the API both use it.
+
+```powershell
+pip install -r requirements-postgres.txt
+docker compose up -d                                  # local PostgreSQL with pgvector; needs Docker
+$env:RAG_DATABASE_URL = "postgresql://rag:rag@127.0.0.1:5432/rag"
+python rag_chat.py --reindex
+```
+
+You can also point the URL at any PostgreSQL server that has pgvector available. The user needs permission to create the extension, or an administrator must create it first. Remove the variable (`Remove-Item Env:RAG_DATABASE_URL`) to go back to `index.json`.
+
+- Indexing writes a table called `rag_chunks`, replacing it in one transaction, so a failed re-index keeps the old one. Each database holds one set of documents.
+- The search is exact, with no approximate (HNSW) index, so it ranks chunks as the JSON store does. Very large collections would need one.
+- The PostgreSQL tests run only when `RAG_TEST_DATABASE_URL` is set. They use their own table, `rag_test_chunks`.
+- The evaluation always uses its own JSON index.
+
 ## Project layout
 
 | File | Contents |
 |---|---|
 | `rag_core.py` | The pipeline: loading, chunking, indexing, retrieval and answering |
 | `rag_chat.py` | Command-line chat built on `rag_core` |
+| `rag_store.py` | Where the index is kept: JSON file or pgvector |
 | `api.py` | REST API built on `rag_core` |
 | `openapi.json` | API specification, written by `export_openapi.py` |
 | `evaluation/` | Sample documents, questions and the evaluation script |
@@ -164,7 +183,7 @@ These constants are at the top of `rag_core.py`:
 
 ## Design choices
 
-- **Plain Python and numpy:** The index is a JSON file and similarity search is a matrix operation. This keeps the pipeline easy to read, with no database or framework to install.
+- **Plain Python and numpy by default:** The index is a JSON file and similarity search is a matrix operation. This keeps the pipeline easy to read, with no database or framework to install. pgvector is available when a database is worth the extra setup.
 - **Overlapping chunks:** The overlap reduces the chance that an answer is split across two chunks.
 - **Grounded answers:** The prompt restricts the model to the retrieved text and asks for citations, which makes answers easier to check and cuts down on made-up details.
 - **Local models:** Everything runs offline, so private documents stay on your machine. The trade-off is that a small model follows instructions such as "cite your source" less reliably.

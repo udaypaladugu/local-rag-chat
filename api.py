@@ -20,6 +20,7 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 import rag_core
+import rag_store
 
 logger = logging.getLogger(__name__)
 
@@ -63,17 +64,22 @@ def error_responses(*codes):
     return {code: {"model": Error} for code in codes}
 
 
-def create_app(api_key=None, docs_dir=None, index_file=None):
-    """Build the app. Arguments default to RAG_API_KEY, RAG_DOCS_DIR and RAG_INDEX_FILE."""
+def create_app(api_key=None, docs_dir=None, index_file=None, database_url=None):
+    """Build the app.
+
+    Arguments default to RAG_API_KEY, RAG_DOCS_DIR, RAG_INDEX_FILE and RAG_DATABASE_URL.
+    """
 
     @asynccontextmanager
     async def lifespan(app):
         app.state.api_key = api_key or os.environ.get("RAG_API_KEY")
         if not app.state.api_key:
             raise RuntimeError("Set the RAG_API_KEY environment variable before starting the API.")
-        app.state.docs_dir = docs_dir or os.environ.get("RAG_DOCS_DIR", rag_core.DOCS_DIR)
-        app.state.index_file = index_file or os.environ.get("RAG_INDEX_FILE", rag_core.INDEX_FILE)
-        app.state.index = None          # (items, vectors), loaded on first use
+        app.state.store = rag_store.open_store(
+            docs_dir or os.environ.get("RAG_DOCS_DIR"),
+            index_file or os.environ.get("RAG_INDEX_FILE"),
+            database_url or os.environ.get("RAG_DATABASE_URL"),
+        )
         app.state.reindex_lock = threading.Lock()
         yield
 
@@ -97,6 +103,20 @@ def create_app(api_key=None, docs_dir=None, index_file=None):
             status_code=502,
         )
 
+    @app.exception_handler(rag_store.StoreError)
+    def store_failed(request, exc):
+        # The exception text can hold paths or host names, so log it and send a fixed message.
+        if isinstance(exc, rag_store.IndexMissingError):
+            status, detail = 409, "No index yet. Call POST /reindex first."
+        elif isinstance(exc, rag_store.IndexDamagedError):
+            status, detail = 409, "The index is damaged. Call POST /reindex."
+        elif isinstance(exc, rag_store.StoreUnavailableError):
+            status, detail = 503, "Cannot reach the database. Is it running?"
+        else:
+            status, detail = 503, "The database request failed."
+        logger.error("%s", exc)
+        return JSONResponse({"detail": detail}, status_code=status)
+
     @app.post(
         "/ask",
         response_model=AskResponse,
@@ -108,16 +128,7 @@ def create_app(api_key=None, docs_dir=None, index_file=None):
         question = body.question.strip()
         if not question:
             raise HTTPException(status_code=422, detail="The question is blank.")
-        if app.state.index is None:
-            if not os.path.exists(app.state.index_file):
-                raise HTTPException(status_code=409, detail="No index yet. Call POST /reindex first.")
-            try:
-                app.state.index = rag_core.load_index(app.state.docs_dir, app.state.index_file)
-            except (ValueError, KeyError):
-                logger.exception("Could not read the index file")
-                raise HTTPException(status_code=409, detail="The index is damaged. Call POST /reindex.")
-        items, vectors = app.state.index
-        hits = rag_core.retrieve(question, items, vectors, top_k=body.top_k)
+        hits = app.state.store.search(question, top_k=body.top_k)
         return AskResponse(
             answer=rag_core.answer(question, hits),
             sources=[
@@ -143,8 +154,7 @@ def create_app(api_key=None, docs_dir=None, index_file=None):
         if not app.state.reindex_lock.acquire(blocking=False):
             raise HTTPException(status_code=409, detail="A re-index is already running.")
         try:
-            items, vectors = rag_core.build_index(app.state.docs_dir, app.state.index_file)
-            app.state.index = (items, vectors)
+            items = app.state.store.rebuild()
         except rag_core.NoContentError:
             # The exception text holds a server path, so send a fixed message instead.
             raise HTTPException(status_code=422, detail="There are no readable documents to index.")
